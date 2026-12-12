@@ -17,7 +17,7 @@ Online bookstore built with Node.js, Express.js, EJS and MySQL.
 1. Install Node.js and MySQL Server 8.0 or later.
 2. Run `bookhaven_schema.sql` in MySQL Workbench.
 3. Open this folder in VS Code and run `npm install`.
-4. Create a `.env` file in the project root with your own local values:
+4. Create a `.env` file in the project root:
 
 ```env
 DB_HOST=localhost
