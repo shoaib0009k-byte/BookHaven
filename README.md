@@ -21,8 +21,8 @@ Online bookstore built with Node.js, Express.js, EJS and MySQL.
 
 ```env
 DB_HOST=localhost
-DB_USER=your_mysql_username
-DB_PASSWORD=your_mysql_password
+DB_USER=root
+DB_PASSWORD=Bucky@99
 DB_NAME=bookhaven_db
 SESSION_SECRET=replace_with_a_long_random_secret
 PORT=3000
