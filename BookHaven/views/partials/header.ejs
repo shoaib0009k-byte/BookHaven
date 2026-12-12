@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'BookHaven - Online Bookstore' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <a href="/" class="logo">Book<span>Haven.</span></a>
+
+    <nav>
+    <a href="/">Home</a>
+</nav>
+
+    <div class="nav-actions">
+        <a href="/cart">Cart</a>
+        <% if (user) { %>
+            <a href="/account">My Account</a>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/register" class="nav-register">Register</a>
+        <% } %>
+    </div>
+</header>
+<main class="container">

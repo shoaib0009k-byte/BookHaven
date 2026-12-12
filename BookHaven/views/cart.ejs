@@ -1,0 +1,75 @@
+
+<%- include('partials/header', { title: 'Shopping Cart | BookHaven', user }) %>
+
+<section class="cart-section">
+    <h1>Your Shopping Cart</h1>
+    <p class="cart-subtitle">Review your selected books before checkout.</p>
+
+    <% if (cartItems.length === 0) { %>
+
+        <div class="empty-cart">
+            <h2>Your cart is empty</h2>
+            <p>Explore our collection and find your next book.</p>
+            <a href="/" class="view-btn">Continue Shopping</a>
+        </div>
+
+    <% } else { %>
+
+        <div class="cart-list">
+            <% cartItems.forEach(item => { %>
+                <article class="cart-item">
+
+                    <img
+                        src="<%= item.image_url || '/images/default-book.webp' %>"
+                        alt="<%= item.name %>"
+                        class="cart-book-cover"
+                    >
+
+                    <div class="cart-item-info">
+                        <h3><%= item.name %></h3>
+                        <p>By <%= item.author %></p>
+                        <p>SAR <%= Number(item.price).toFixed(2) %></p>
+
+                        <form action="/cart/update" method="POST">
+                            <input type="hidden" name="cart_id" value="<%= item.id %>">
+
+                            <label>Quantity:</label>
+                            <input
+                                type="number"
+                                name="quantity"
+                                value="<%= item.quantity %>"
+                                min="1"
+                                max="<%= item.stock %>"
+                                required
+                            >
+
+                            <button type="submit">Update</button>
+                        </form>
+
+                        <form action="/cart/remove" method="POST">
+                            <input type="hidden" name="cart_id" value="<%= item.id %>">
+                            <button type="submit" class="remove-btn">Remove</button>
+                        </form>
+                    </div>
+
+                    <strong>
+                        SAR <%= (Number(item.price) * item.quantity).toFixed(2) %>
+                    </strong>
+
+                </article>
+            <% }) %>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Order Summary</h2>
+            <p>
+                Total:
+                <strong>SAR <%= Number(total).toFixed(2) %></strong>
+            </p>
+           <a href="/checkout" class="checkout-btn">Proceed to Checkout</a>
+        </div>
+
+    <% } %>
+</section>
+
+<%- include('partials/footer') %>

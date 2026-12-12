@@ -1,0 +1,65 @@
+
+<%- include('partials/header', { title: 'BookHaven | Discover Your Next Read', user }) %>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">WELCOME TO BOOKHAVEN</p>
+        <h1>Discover Stories.<br>Explore New Worlds.</h1>
+        <p>Find your next favourite book from our carefully selected collection.</p>
+        <a href="#books" class="btn-primary">Explore Books</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800"
+             alt="Beautiful library">
+    </div>
+</section>
+
+<section class="book-section" id="books">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h2>Explore Our Books</h2>
+        </div>
+        <form action="/search" method="GET" class="search-form">
+            <input type="text" name="q" placeholder="Search books or authors...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="categories">
+        <a href="/" class="category-link">All Books</a>
+        <% categories.forEach(category => { %>
+            <a href="/category/<%= encodeURIComponent(category.name) %>"
+               class="category-link"><%= category.name %></a>
+        <% }) %>
+    </div>
+
+    <div class="book-grid">
+        <% books.forEach(book => { %>
+            <article class="book-card">
+                <a href="/product/<%= book.id %>">
+                   <img class="book-cover"
+                            src="<%= book.image_url || '/images/default-book.webp' %>"
+                            alt="<%= book.name %>">
+                </a>
+                <div class="book-info">
+                    <span class="book-category"><%= book.category_name || 'Books' %></span>
+                    <h3><a href="/product/<%= book.id %>"><%= book.name %></a></h3>
+                    <p>By <%= book.author %></p>
+                    <div class="book-bottom">
+                        <strong>SAR <%= Number(book.price).toFixed(2) %></strong>
+                        <a href="/product/<%= book.id %>" class="view-btn">View Book</a>
+                    </div>
+                </div>
+            </article>
+        <% }) %>
+    </div>
+</section>
+
+<section class="features">
+    <div><h3>Quality Books</h3><p>Carefully selected reading collections.</p></div>
+    <div><h3>Easy Shopping</h3><p>A simple and convenient shopping experience.</p></div>
+    <div><h3>Cash on Delivery</h3><p>Pay when your books arrive.</p></div>
+</section>
+
+<%- include('partials/footer') %>

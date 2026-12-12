@@ -1,0 +1,49 @@
+
+<%- include('partials/header', { title: 'Checkout | BookHaven', user }) %>
+
+<section class="cart-section">
+    <h1>Checkout</h1>
+    <p class="cart-subtitle">Enter your delivery details.</p>
+
+    <div class="cart-summary">
+        <h2>Order Summary</h2>
+
+        <% cartItems.forEach(item => { %>
+            <p>
+                <%= item.name %> × <%= item.quantity %>
+                <strong>SAR <%= (Number(item.price) * item.quantity).toFixed(2) %></strong>
+            </p>
+        <% }) %>
+
+        <hr>
+
+        <p>
+            Total:
+            <strong>SAR <%= Number(total).toFixed(2) %></strong>
+        </p>
+
+        <form action="/checkout" method="POST">
+            <label>Delivery Address</label>
+            <textarea
+                name="shipping_address"
+                rows="3"
+                required
+                placeholder="Enter your full delivery address"
+            ></textarea>
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="phone"
+                required
+                placeholder="Enter your phone number"
+            >
+
+            <p><strong>Payment Method:</strong> Cash on Delivery</p>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

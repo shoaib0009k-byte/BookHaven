@@ -1,0 +1,76 @@
+
+<%- include('partials/header', { title: 'My Account | BookHaven', user }) %>
+
+<section class="cart-section">
+
+    <h1>My Account</h1>
+    <p class="cart-subtitle">Manage your personal information and orders.</p>
+
+    <div class="cart-summary" style="max-width: 600px; margin: 0 0 35px 0;">
+        <h2>Personal Information</h2>
+
+        <form action="/account/update" method="POST">
+
+            <label>Full Name</label>
+            <input type="text" name="name" value="<%= account.name %>" required>
+
+            <label>Email Address</label>
+            <input type="email" value="<%= account.email %>" disabled>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" value="<%= account.phone || '' %>" required>
+
+            <label>Delivery Address</label>
+            <textarea name="address" rows="3" required><%= account.address || '' %></textarea>
+
+            <button type="submit">Update Information</button>
+
+        </form>
+    </div>
+
+    <h2>My Orders</h2>
+
+    <% if (orders.length === 0) { %>
+
+        <div class="empty-cart">
+            <p>You haven't placed any orders yet.</p>
+            <a href="/" class="view-btn">Start Shopping</a>
+        </div>
+
+    <% } else { %>
+
+        <div class="cart-list">
+
+            <% orders.forEach(order => { %>
+
+                <article class="cart-item">
+
+                    <div class="cart-item-info">
+                        <h3>Order #<%= order.id %></h3>
+
+                        <p>
+                            Date:
+                            <%= new Date(order.created_at).toLocaleDateString() %>
+                        </p>
+
+                        <p>
+                            Status: <strong><%= order.status %></strong>
+                        </p>
+
+                        <p>
+                            Total:
+                            <strong>SAR <%= Number(order.total_amount).toFixed(2) %></strong>
+                        </p>
+                    </div>
+
+                </article>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<%- include('partials/footer') %>

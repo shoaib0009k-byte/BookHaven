@@ -1,0 +1,20 @@
+
+<%- include('partials/header', { title: 'Order Confirmed | BookHaven', user }) %>
+
+<section class="cart-section">
+    <div class="empty-cart">
+        <h1>Thank You for Your Order!</h1>
+
+        <p>Your order has been placed successfully.</p>
+
+        <h2>Order Number: #<%= orderId %></h2>
+
+        <h3>Total: SAR <%= Number(total).toFixed(2) %></h3>
+
+        <p>Payment Method: Cash on Delivery</p>
+
+        <a href="/" class="view-btn">Continue Shopping</a>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,92 @@
+
+<%- include('partials/header', { title, user }) %>
+
+<section class="book-section listing-page">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">BOOKHAVEN COLLECTION</p>
+            <h2><%= heading %></h2>
+            <% if (searchTerm) { %>
+                <p>Search results for: "<%= searchTerm %>"</p>
+            <% } %>
+        </div>
+
+        <form action="/search" method="GET" class="search-form">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search books or authors..."
+                value="<%= searchTerm || '' %>"
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="categories">
+        <a href="/" class="category-link">All Books</a>
+        <% categories.forEach(category => { %>
+            <a href="/category/<%= encodeURIComponent(category.name) %>"
+               class="category-link">
+                <%= category.name %>
+            </a>
+        <% }) %>
+    </div>
+
+    <% if (books.length > 0) { %>
+
+        <div class="book-grid">
+            <% books.forEach(book => { %>
+
+                <article class="book-card">
+                    <a href="/product/<%= book.id %>">
+                        <img
+                            class="book-cover"
+                            src="<%= book.image_url || 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500' %>"
+                            alt="<%= book.name %>"
+                        >
+                    </a>
+
+                    <div class="book-info">
+                        <span class="book-category">
+                            <%= book.category_name || 'Books' %>
+                        </span>
+
+                        <h3>
+                            <a href="/product/<%= book.id %>">
+                                <%= book.name %>
+                            </a>
+                        </h3>
+
+                        <p>By <%= book.author %></p>
+
+                        <div class="book-bottom">
+                            <strong>
+                                SAR <%= Number(book.price).toFixed(2) %>
+                            </strong>
+
+                            <a href="/product/<%= book.id %>"
+                               class="view-btn">
+                                View Book
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            <% }) %>
+        </div>
+
+    <% } else { %>
+
+        <div class="empty-results">
+            <h3>No books found</h3>
+            <p>Try another search or explore our other categories.</p>
+            <a href="/" class="btn-primary">Browse All Books</a>
+        </div>
+
+    <% } %>
+
+</section>
+
+<%- include('partials/footer') %>

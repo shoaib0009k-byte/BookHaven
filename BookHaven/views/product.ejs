@@ -1,0 +1,95 @@
+
+<%- include('partials/header', { title: product.name, user }) %>
+
+<section class="product-page">
+    <div class="product-image">
+        <img
+            src="<%= product.image_url || 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600' %>"
+            alt="<%= product.name %>"
+        >
+    </div>
+
+    <div class="product-details">
+        <span class="book-category"><%= product.category_name || 'Books' %></span>
+        <h1><%= product.name %></h1>
+        <p class="product-author">By <%= product.author %></p>
+
+        <h2 class="product-price">
+            SAR <%= Number(product.price).toFixed(2) %>
+        </h2>
+
+        <p class="product-description"><%= product.description %></p>
+
+        <p class="stock-info">
+            <% if (product.stock > 0) { %>
+                In Stock: <%= product.stock %> copies
+            <% } else { %>
+                Currently unavailable
+            <% } %>
+        </p>
+
+        <% if (user) { %>
+            <form action="/cart/add" method="POST">
+                <input type="hidden" name="product_id" value="<%= product.id %>">
+                <label for="quantity">Quantity:</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    max="<%= product.stock %>"
+                >
+                <button type="submit" class="btn-primary"
+                    <%= product.stock <= 0 ? 'disabled' : '' %>>
+                    Add to Cart
+                </button>
+            </form>
+        <% } else { %>
+            <a href="/login" class="btn-primary">Login to Add to Cart</a>
+        <% } %>
+
+        <p class="back-link"><a href="/">← Back to Books</a></p>
+    </div>
+</section>
+
+<section class="reviews-section">
+    <h2>Customer Reviews</h2>
+
+    <% if (reviews.length > 0) { %>
+        <% reviews.forEach(review => { %>
+            <div class="review-card">
+                <strong><%= review.name %></strong>
+                <p>Rating: <%= review.rating %>/5</p>
+                <p><%= review.comment || 'No comment provided.' %></p>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>No reviews yet. Be the first to review this book!</p>
+    <% } %>
+</section>
+
+<% if (related.length > 0) { %>
+<section class="related-section">
+    <h2>You May Also Like</h2>
+
+    <div class="book-grid">
+        <% related.forEach(book => { %>
+            <article class="book-card">
+                <a href="/product/<%= book.id %>">
+                    <img class="book-cover"
+                        src="<%= book.image_url || 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500' %>"
+                        alt="<%= book.name %>">
+                </a>
+                <div class="book-info">
+                    <h3><%= book.name %></h3>
+                    <p>By <%= book.author %></p>
+                    <strong>SAR <%= Number(book.price).toFixed(2) %></strong>
+                </div>
+            </article>
+        <% }) %>
+    </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>
